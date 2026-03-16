@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buon Compleanno, Mia Amata Bhavna! ✨🎂</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Pinyon+Script&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling */
+        body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            background: #030305; color: white; 
+            overflow: hidden; font-family: 'Montserrat', sans-serif; 
+        }
+
+        /* Twinkling Stars Background */
+        #stars-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        /* Floating Hearts Container */
+        #hearts-js { position: absolute; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+        /* Main Content Center */
+        .main-content { 
+            position: relative; z-index: 10; 
+            display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; 
+            height: 100vh; text-align: center; 
+            background: radial-gradient(circle, rgba(255, 77, 109, 0.2) 0%, transparent 70%); 
+        }
+
+        /* Romantic Paragraph Style */
+        .romantic-para {
+            font-size: 1.1rem; font-weight: 300; line-height: 1.8;
+            max-width: 600px; margin: 25px auto; opacity: 0.9;
+        }
+
+        /* Italian Style Headings */
+        .italian-sub { 
+            font-family: 'Playfair Display', serif; font-size: 1.2rem; 
+            letter-spacing: 7px; opacity: 0.8; text-transform: uppercase; margin-bottom: 0;
+        }
+
+        .bhavu-name { 
+            font-family: 'Pinyon Script', cursive; 
+            font-size: clamp(4.5rem, 18vw, 8rem); 
+            color: #ff4d6d; margin: 10px 0; 
+            text-shadow: 0 0 30px rgba(255, 77, 109, 0.7); 
+        }
+
+        /* Animated Cake & Candle */
+        .cake-container { margin-top: 30px; position: relative; cursor: pointer; }
+        .cake { font-size: 80px; }
+        
+        .candle-container { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); }
+        .candle { font-size: 30px; position: relative; }
+        
+        /* Flame Animation */
+        .flame {
+            width: 15px; height: 25px; background: #ff9d00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            box-shadow: 0 0 10px #ff9d00, 0 0 20px #ff4d00;
+            animation: flicker 0.1s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.05) rotate(2deg); opacity: 1; }
+        }
+
+        /* Butterfly Styling */
+        .butterfly { 
+            position: absolute; font-size: 30px; 
+            pointer-events: none; z-index: 5;
+            animation: fly linear forwards; 
+        }
+
+        @keyframes fly { 
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translate(180px, -110vh) rotate(50deg); opacity: 0; } 
+        }
+
+        /* Music Button Styling */
+        #music-control {
+            position: fixed; bottom: 35px; right: 35px; 
+            z-index: 100; cursor: pointer; font-size: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px; border-radius: 50%;
+            backdrop-filter: blur(8px);
+            filter: drop-shadow(0 0 15px #ff4d6d);
+        }
+
+        /* Surprise Text after Blowing */
+        #surprise-text {
+            display: none; font-family: 'Pinyon Script', cursive;
+            font-size: 3rem; color: #fff; text-shadow: 0 0 15px #fff;
+            margin-top: 20px; animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="stars-js"></div>
+    
+    <div id="hearts-js"></div>
+
+    <div class="main-content">
+        <p class="italian-sub">Per la mia bellissima,</p>
+        <h1 class="bhavu-name">Bhavuuuuu 💋</h1>
+        
+        <p class="romantic-para">
+            "My dearest Bhavna, you are the starlight that guides me through the darkest nights. In the gallery of my heart, your smile is the most exquisite masterpiece. Today, I want to celebrate not just your birthday, but the magic you bring into my life every single day. I love you beyond words, beyond stars, beyond forever. Happy Birthday, my everything." 💌✨
+        </p>
+
+        <div class="cake-container" onclick="toggleMusic()">
+            <div class="candle-container">
+                <div class="flame" id="flame"></div>
+                <div class="candle">🕯️</div>
+            </div>
+            <div class="cake">🎂</div>
+        </div>
+        
+        <div id="surprise-text">Make a Wish! ❤️</div>
+
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="aud.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- 1. Background Animations ---
+        
+        // Twinkling Stars
+        particlesJS("stars-js", {
+            "particles": {
+                "number": { "value": 150 }, "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" }, "opacity": { "value": 0.8, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1 } },
+                "size": { "value": 1.5, "random": true }, "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 0.2, "direction": "none", "random": true, "out_mode": "out" }
+            }
+        });
+
+        // Floating Hearts
+        particlesJS("hearts-js", {
+            "particles": {
+                "number": { "value": 35 }, "color": { "value": "#ff4d6d" },
+                "shape": { "type": "heart" }, "opacity": { "value": 0.4, "random": true },
+                "size": { "value": 6, "random": true }, "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 2, "direction": "top", "random": true, "out_mode": "out" }
+            }
+        });
+
+        // Butterflies
+        function createButterfly() {
+            const b = document.createElement('div');
+            b.innerHTML = '🦋'; b.className = 'butterfly';
+            b.style.left = Math.random() * 100 + "vw"; b.style.top = "105vh";
+            b.style.animationDuration = (Math.random() * 3 + 7) + "s";
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 10000);
+        }
+        setInterval(createButterfly, 1500);
+
+        // --- 2. Interactive Logic ---
+
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('music-control');
+        const flame = document.getElementById('flame');
+        const surpriseText = document.getElementById('surprise-text');
+        let candleBlown = false;
+
+        // Music Player
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play(); musicBtn.innerHTML = '🎶';
+            } else {
+                audio.pause(); musicBtn.innerHTML = '🎵';
+            }
+        }
+
+        // Microphone Detection (Blow to extinguish)
+        async function startMicDetection() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                const audioContext = new AudioContext();
+                const source = audioContext.createMediaStreamSource(stream);
+                const analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                function checkVolume() {
+                    if (candleBlown) return; // Stop if already blown
+
+                    analyser.getByteFrequencyData(dataArray);
+                    let volume = 0;
+                    for (let i = 0; i < bufferLength; i++) {
+                        volume += dataArray[i];
+                    }
+                    averageVolume = volume / bufferLength;
+
+                    // Threshold for blowing (adjust 70 if it's too sensitive or not sensitive enough)
+                    if (averageVolume > 70) { 
+                        extinguishCandle();
+                    }
+
+                    requestAnimationFrame(checkVolume);
+                }
+                checkVolume();
+
+            } catch (err) {
+                console.error("Microphone access denied or error:", err);
+                alert("Please allow microphone access for the interactive surprise!");
+            }
+        }
+
+        function extinguishCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+            
+            // Turn off flame
+            flame.style.display = 'none';
+            
+            // Show surprise text
+            surpriseText.style.display = 'block';
+            
+            // Add extra special effect (e.g., more hearts)
+            particlesJS("hearts-js", { "particles": { "number": { "value": 100 }, "move": { "speed": 5 } } });
+        }
+
+        // Start mic detection automatically (will ask permission)
+        window.addEventListener('load', startMicDetection);
+
+    </script>
+</body>
+</html>
